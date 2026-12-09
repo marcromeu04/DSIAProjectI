@@ -14,3 +14,7 @@ data/borme/
 data/ventas_limpias*.csv
 data/processed/
 data/processed/
+node_modules/
+frontend/dist/
+data/referidos.sqlite
+presentacion/revision/

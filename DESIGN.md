@@ -38,10 +38,22 @@ plausible (-500 a 1.000 EUR/MWh) y se añadió un test con un precio negativo re
 nombre (`MARGEN_POTENCIA`, `REACTIVA_LIMITE`, `EUR_KW_DIA`, `MAX_PRICE_EUR_MWH`). Cada cifra se puede
 reproducir a mano, y los tests lo hacen.
 
+**Los seis periodos y la cifra con la que se audita:** una factura 3.0TD o 6.1TD trae seis potencias
+contratadas y seis maxímetros, uno por periodo (P1…P6). El lector de reglas los guarda tal como vienen,
+en `ExtractedInvoice.potencias_contratadas_kw` y `maximetros_kw` (`«P1»…«P6» → kW`), y los devuelve en
+el resultado de `POST /invoices/upload`. **La auditoría usa la potencia contratada mayor y el maxímetro
+mayor**, que son los que viajan en `potencia_contratada_kw` y `potencia_maxima_kw`. El motivo es que la
+potencia contratada tiene que cubrir el periodo más cargado: `metrics.with_savings` calcula la óptima
+como el maxímetro más un 5 %, y dimensionarla con un periodo más flojo dejaría al periodo punta por
+encima de lo contratado. Si la factura no trae el desglose, los dos mapas quedan vacíos. De un número
+suelto entre texto no se deduce a qué periodo pertenece, así que no se le atribuye ninguno.
+
 **Limitaciones conocidas**
 
 - Las facturas son sintéticas y los precios por kW y kWh son inventados: los euros son de demostración.
-- Se usa una sola potencia contratada; una tarifa 3.0TD real tiene seis periodos.
+- La auditoría trabaja con una sola potencia y un solo maxímetro (los mayores). Una factura real cobra
+  cada periodo a su precio, así que el desglose P1…P6 se lee y se devuelve, pero no se factura periodo
+  a periodo.
 - Los precios PVPC de REE tienen licencia de uso informativo y no comercial; un uso comercial necesita
   autorización de REE o una fuente con licencia abierta.
 

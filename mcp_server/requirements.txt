@@ -1,0 +1,3 @@
+# Dependencias del servidor MCP. No lleva pandas ni scikit-learn: todo lo calcula la API.
+mcp==2.3.0  # SDK oficial de MCP para Python; en 2.x la clase FastMCP pasó a llamarse MCPServer
+httpx>=0.27

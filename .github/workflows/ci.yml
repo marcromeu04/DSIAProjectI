@@ -22,6 +22,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Lint
+        run: ruff check .
+
       - name: Tests with coverage gate
         run: |
           pytest -q --cov=ventas_app --cov=energia_app --cov=api --cov-report=term-missing --cov-fail-under=60

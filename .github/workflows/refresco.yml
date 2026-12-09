@@ -1,0 +1,16 @@
+name: refresco-diario
+on:
+  schedule:
+    - cron: "15 5 * * *"   # 05:15 UTC = 06:15 en Madrid en invierno
+  workflow_dispatch:
+jobs:
+  redeploy-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pedir a Render un deploy de la API (descarga precios y reentrena)
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_API }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Falta el secreto RENDER_DEPLOY_HOOK_API"; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Deploy de la API pedido a Render"
