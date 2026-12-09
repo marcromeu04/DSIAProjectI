@@ -1,0 +1,22 @@
+# Lint mínimo: errores reales y reglas del proyecto, sin cambiar el estilo del código.
+target-version = "py312"
+extend-exclude = ["sesiones"]
+
+[lint]
+select = ["F", "E9", "B", "BLE", "T20", "TID251", "S113"]
+
+[lint.flake8-tidy-imports.banned-api]
+"pandas.read_csv".msg = "Lee datos solo en loader.py (load_prices, load_invoices): ahí se comprueba el contrato de columnas."
+"pandas.read_excel".msg = "Lee datos solo en loader.py: ahí se comprueba el contrato de columnas."
+
+[lint.per-file-ignores]
+"energia_app/loader.py" = ["TID251"]
+"ventas_app/loader.py" = ["TID251"]
+"energia_app/cli.py" = ["T20"]
+"ventas_app/cli.py" = ["T20"]
+"energia_app/train.py" = ["T20"]
+"scripts/*" = ["T20"]
+"tests/*" = ["TID251", "T20"]
+"energia_app/ai_client.py" = ["BLE001"]
+"api/main.py" = ["BLE001"]
+"web/circuito/serve.py" = ["T20"]  # servidor local de la maqueta: avisa por pantalla de la URL
