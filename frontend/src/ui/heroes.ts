@@ -14,7 +14,7 @@ export interface Hero {
 const NOCHE = "#04060D", AZUL = "#2F74FF", AZUL_HONDO = "#0E2466", AMBAR = "#FFB800", HIELO = "#E3ECFF", NIEBLA = "#8D99BA";
 const azul = { bg: NOCHE, surface: AZUL_HONDO, ink: HIELO, muted: NIEBLA, accent: AZUL, accentInk: NOCHE };
 const ambar = { bg: NOCHE, surface: AZUL_HONDO, ink: HIELO, muted: NIEBLA, accent: AMBAR, accentInk: NOCHE };
-const texto = { calm: 0.7, calmX: 0.22, calmY: 0.55 };
+const texto = { calm: 0.7, calmX: 0.5, calmY: 0.55 };   // el titular va centrado
 
 export const HEROES: Hero[] = [
   { id: "rayos", nombre: "Rayos", idea: "Plasma eléctrico y descargas de rayo con chispas ámbar (efecto propio)", fx: "rayos",
@@ -24,7 +24,7 @@ export const HEROES: Hero[] = [
   { id: "plasma", nombre: "Plasma", idea: "Solo los filamentos eléctricos, sin rayos: tranquilo y vivo", fx: "rayos",
     paleta: { bg: NOCHE, surface: AZUL, ink: HIELO, muted: NIEBLA, accent: AMBAR, accentInk: NOCHE }, params: { ...texto, rate: 0, plasma: 1.3, speed: 1.6, sparks: 0.4 } },
   { id: "circuito", nombre: "Circuito", idea: "Pulsos ámbar corriendo por una placa azul", fx: "grid-pulse",
-    paleta: { ...ambar, muted: AZUL, ink: "#9DB8FF" }, params: { ...texto, speed: 400, pulses: 12, glow: 1, trace: 0.9, lineOpacity: 0.2 }, tiempo: 1.6 },
+    paleta: { ...ambar, muted: AZUL, ink: "#9DB8FF" }, params: { ...texto, speed: 220, pulses: 10, glow: 1, trace: 0.9, lineOpacity: 0.2 }, tiempo: 0.9 },
   { id: "aurora", nombre: "Aurora", idea: "Cortinas de luz azul eléctrico", fx: "aurora-curtains",
     paleta: { ...azul, accent: "#3D8BFF" }, params: { ...texto, speed: 0.22 }, tiempo: 4 },
   { id: "malla", nombre: "Malla", idea: "Superficie que se pliega en azul con un brillo ámbar", fx: "gradient-mesh",
@@ -51,4 +51,5 @@ export const HEROES: Hero[] = [
     paleta: { ...ambar, ink: "#9DB8FF" }, params: { ...texto, drift: 0.2, size: 0.85 }, tiempo: 3 },
 ];
 
-export const heroPorId = (id: string | null) => HEROES.find((h) => h.id === id) ?? HEROES[0];
+/** Sin ?hero=, el fondo es «circuito»: pulsos por la rejilla, despacio. */
+export const heroPorId = (id: string | null) => HEROES.find((h) => h.id === id) ?? HEROES.find((h) => h.id === "circuito")!;
