@@ -30,3 +30,12 @@ def sales_csv(tmp_path, sales_frame):
 @pytest.fixture
 def real_sales_csv():
     return ROOT / "data" / "ventas.csv"
+
+
+@pytest.fixture(autouse=True)
+def _referidos_en_memoria(monkeypatch):
+    """Ningún test escribe la base de invitaciones del repo (los que la necesitan ponen la suya)."""
+    import os
+
+    if not os.environ.get("REFERIDOS_DB"):
+        monkeypatch.setenv("REFERIDOS_DB", ":memory:")
