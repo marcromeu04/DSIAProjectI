@@ -1,0 +1,24 @@
+# Funcionalidades
+
+Qué hace el sistema, cómo debe comportarse y dónde se comprueba. Vocabulario común para Marc, los agentes y el profesor.
+
+| Id | Funcionalidad | Comportamiento esperado | Se comprueba en |
+|---|---|---|---|
+| F1 | Descarga de precios | Mes a mes, sin horas duplicadas; si REData falla, sigue con el CSV | `tests/energia/test_descarga.py`, build de Render |
+| F2 | Validación | Columnas obligatorias o `DataLoadError`; filas malas con su motivo | `tests/energia/test_validator.py` |
+| F3 | Previsión de mañana | 24 horas y las 3 más baratas; MAE en test menor que la regla sencilla | `tests/energia/modeling/`, `/forecast` |
+| F4 | Auditoría de factura | Potencia óptima, ahorro y penalización; nunca negativos | `test_propiedades_ahorro.py`, `/audit` |
+| F5 | Explicación | Texto en lenguaje llano; mock sin red por defecto | `tests/energia/test_ai_client.py`, `/explain` |
+| F6 | Salud y métricas | `/health` ok o degraded; `/metrics` para Prometheus | `tests/api/test_api.py` |
+| F7 | Dashboard | Solo llama a la API; muestra previsión, auditoría y estado | captura en el PR, smoke test |
+| F8 | Despliegue | Solo si el CI pasa; `/health` antes de cambiar de versión | `tests/deploy/test_render.py`, smoke test |
+| F9 | Web | Solo llama a la API. Hero con la media de ahorro de `/resumen` (por sector y con calculadora), fondo en movimiento (WebGL, quieto con «reducir movimiento» o con el botón de pausa), recorrido 01 subir → 02 resultado con la cuenta visible → 03 mañana → 04 firmar; embudo medido en `/eventos` | `frontend/e2e/embudo.e2e.ts` y `fondo.e2e.ts` (Playwright, escritorio y móvil), `frontend/src/api/client.test.ts` |
+| F10 | Subida de facturas | PDF con texto, CSV, Excel, JSON y ZIP → un resultado por factura con estado; no inventa campos; guarda el desglose P1–P6 de potencia contratada y maxímetro cuando la factura lo trae, y audita con el mayor de cada uno; ZIP con límites (20 archivos, 10 MB, 50 MB) y rutas peligrosas rechazadas; 415 y 413; `X-API-Key` si `AGENT_API_KEY` tiene valor | `tests/energia/test_extraction.py`, `tests/api/test_api.py` |
+| F11 | Servidor MCP | Tres herramientas (`auditar_factura`, `horas_mas_baratas_manana`, `estado_del_servicio`) que llaman a la API por HTTP con la clave si existe | `tests/mcp_server/test_server.py` |
+| F12 | Precios regulados | Potencia = peaje (Resolución CNMC 18/12/2025) + cargo (Orden TED/1524/2025) de los seis periodos de 3.0TD y 6.1TD; reactiva a 0,041554 €/kVArh por encima del 33 % de la activa y 0,062332 por encima del 75 %; `/resumen` publica reglas y fuentes | `tests/energia/test_metrics.py` (cuentas a mano y P1 contra el BOE) |
+| F13 | Asesor de voz | Pregunta por voz o texto → 2 o 3 frases con las cifras de `/audit` y acciones para la web (bajar, iluminar, abrir) con un cursor que las señala; plantillas deterministas en mock; con IA real, su redacción solo se acepta si no trae cifras nuevas (guardarraíl); límite de 30 por minuto y por IP | `tests/energia/test_asesor.py`, `tests/api/test_api.py`, paso «asesor» de `embudo.e2e.ts` |
+| F14 | Firma y documentos | Carta a la comercializadora y petición de presupuesto con los números de la auditoría; NIF/NIE/CIF y CUPS validados con su control; PDF generado en el navegador (los datos personales no llegan a la API) | paso «firmar» de `embudo.e2e.ts` (descarga un `%PDF` válido) |
+| F15 | Protección | Límite por IP con 429 (X-Forwarded-For solo desde proxies de confianza), cabeceras de seguridad, reserva de minería de datos y términos de uso | `tests/api/test_api.py`, `docs/seguridad-ingenieria-inversa.md` |
+| F16 | Invitaciones | Enlace con código anónimo (`?ref=`), primer toque, tarjeta con la cifra para WhatsApp/LinkedIn; `/eventos` atribuye visita, factura leída, firma y envío al código; `GET /referidos/{codigo}` da el recuento sin datos personales; recompensa solo si se configura `VITE_RECOMPENSA` (con bases legales) | `tests/api/test_referidos.py`, `tests/api/test_api.py`, test «invitación» de `embudo.e2e.ts` |
+| F17 | Auditoría anual | Varias facturas del mismo suministro (`POST /audit/anual`, hasta 24): potencia óptima con el maxímetro más alto del año, ahorro anual, `suficiente` si cubren ~11 meses; con una sola factura la web avisa y firmar la carta de potencia exige reconocer que es provisional | `tests/energia/test_metrics.py`, `tests/api/test_api.py`, test «varias facturas» de `embudo.e2e.ts` |
+| F18 | Una firma y Datadis | `POST /datadis/auditar` (consentimiento expreso, NIF/CUPS validados, prueba guardada con CUPS enmascarado, 12 meses oficiales → `audit_conjunto`) y `POST /encargos` (PDF firmado con autorización + encargo + cartas, guardado con permisos 600, lectura solo con `ADMIN_TOKEN`); apagado hasta `scripts/activar_programa.sh`; Datadis simulado por defecto | `tests/energia/test_datadis.py`, `tests/api/test_api.py`, `frontend/e2e/activado.e2e.ts` (config `playwright.activado.config.ts`) |

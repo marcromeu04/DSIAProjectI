@@ -14,6 +14,9 @@ código y el modelo de scikit-learn. El modelo de lenguaje solo las redacta.
   que nunca se sube al repositorio.
 - **Precauciones:** el prompt le prohíbe inventar cifras y le pide ignorar cualquier instrucción que
   venga dentro de los datos de la factura.
+- **Lectura de facturas (Proyecto III):** primero lee un lector de reglas, sin IA. El modelo de
+  lenguaje solo completa los campos que faltan, y en modo `mock` devuelve un diccionario vacío: no
+  rellena nada. Lo que sigue sin leerse sale como `revisar`, para que la persona lo complete.
 
 ## En el desarrollo
 
@@ -46,6 +49,27 @@ Lo que no acepté tal cual:
 - **Un PR mergeado con el CI en rojo.** Me había saltado un paso; el CI lo detectó y lo arreglé en una
   rama aparte. Desde entonces no mergeo sin el CI en verde.
 
+### Proyecto III
+
+En el Proyecto III usé Claude Code como agente sobre una copia de trabajo, con reglas fijadas en el
+repo (`CLAUDE.md` y `.claude/settings.json`): no puede hacer commits ni push ni leer `.env`. Cada commit
+lo hice yo después de revisar el diff. Con su ayuda salieron Docker, Prometheus y Grafana, el Blueprint
+de Render, los guardarraíles (ruff, test de arquitectura y tests de propiedades), la web 3D, la subida
+de facturas, el servidor MCP y el test de Playwright.
+
+Lo que no acepté tal cual:
+
+- **El sector de la web.** La primera versión era de carpintería; la cambié a frío industrial, obradores
+  y logística, un sector más objetivo para el ejemplo.
+- **La primera maqueta 3D.** Eran polígonos sin cuidado; pedí rehacer la web desde cero.
+- **Datos que no se podían defender.** Quité la referencia a una ciudad concreta y exigí que los
+  perfiles inventados se marquen como ejemplo. Cuando la media de una cifra (5,0×) y la mediana (3,5×)
+  no coincidían, la web dice «mediana».
+- **Una factura que solo se rellenaba a mano.** Pedí que la web lea de verdad el PDF. El plan inicial
+  hacía que el modo `mock` devolviera una factura fija; eso habría enseñado datos falsos, así que en
+  `mock` no rellena nada.
+- **La autoría.** Ningún commit lleva a la IA como coautora: los cambios los reviso y los firmo yo.
+
 ## Decisiones de fondo
 
 Son decisiones mías, no de la herramienta:
@@ -77,3 +101,14 @@ Son decisiones mías, no de la herramienta:
   se puede sustituir sin tocar el resto.
 - **Preparado para el Proyecto III:** la estructura permite añadir la API, el dashboard y el despliegue
   sin reescribir el núcleo.
+
+### Proyecto III · Web de conversión, precios regulados y asesor de voz (diciembre de 2026)
+
+- **Herramienta:** Claude Code (Anthropic) como asistente de programación, con skills de diseño de terceros (taste-skill, hallmark, cro, behavioral-design), citadas en el código donde se usan.
+- **Qué hizo la IA, revisado y probado:** el rediseño de la web (hero, recorrido en cuatro pasos y firma de documentos en el navegador), el shader de fondo `rayos`, el endpoint `/resumen`, la medición del embudo (`/eventos`), el límite por IP y el asesor de voz (`energia_app/asesor.py`, `POST /asesor`, `frontend/src/ui/asesor.ts`).
+- **Qué no se aceptó tal cual:**
+  - Los precios del motor no salen de la IA: se tomaron del texto oficial del BOE (peajes, BOE-A-2025-26348; cargos, BOE-A-2025-26705) y se comprueban con tests escritos a mano.
+  - La primera versión del límite por IP se fiaba de `X-Forwarded-For`. Una revisión de seguridad lo detectó y se corrigió para aceptarla solo desde proxies de confianza.
+  - Se descartaron cifras sin respaldo, como «la batería se paga sola en poco tiempo».
+- **El asesor de voz no calcula:** las cifras salen de `metrics.py`. En `mock` responde con plantillas deterministas; con un proveedor real, la redacción del modelo solo se usa si no contiene números que no estén en los datos (guardarraíl probado en `tests/energia/test_asesor.py`).
+- **Datos personales:** la firma y los datos del titular no salen del navegador; el reconocimiento de voz lo hace el navegador (en Chrome, con el servicio de Google), y así se avisa en la web.

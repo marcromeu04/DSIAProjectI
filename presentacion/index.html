@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuito · Proyecto III DSIA</title>
+<style>
+/* =====================================================================
+   FUENTES · las mismas de la web (copiadas de @fontsource-variable),
+   locales para que el PDF no dependa de la red.
+   ===================================================================== */
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: block; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+
+/* =====================================================================
+   TEMA · paleta de la web
+   ===================================================================== */
+:root {
+  --tinta: #12262E;
+  --tinta-2: #1B3540;
+  --papel: #F6F4EE;
+  --papel-2: #ECE8DD;
+  --ambar: #E8A317;
+  --ambar-osc: #9A6A07;   /* ámbar legible sobre papel (texto) */
+  --verde: #1F7A6E;
+  --gris: #5A6B70;
+  --regla: rgba(18, 38, 46, .16);
+  --display: "Space Grotesk", sans-serif;
+  --cuerpo: "Inter", sans-serif;
+  --stage-bg: #0c1a20;
+  --slide-bg: var(--papel);
+  --pad: 112px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* === viewport-base.css (frontend-slides), íntegro === */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #000); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #fff); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #fff); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+  .deck-viewport { position: static; overflow: visible; background: #fff; }
+  .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+  .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+  .slide:last-child { break-after: auto; page-break-after: auto; }
+  .deck-controls { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+/* =====================================================================
+   BASE DE DIAPOSITIVA
+   ===================================================================== */
+body { font-family: var(--cuerpo); color: var(--tinta); -webkit-font-smoothing: antialiased; }
+.slide { padding: 96px var(--pad) 120px; color: var(--tinta); }
+.slide.oscura { --slide-bg: var(--tinta); background: var(--tinta); color: var(--papel); }
+
+/* Cuadrícula de fondo muy sutil: «papel milimetrado» de ingeniería */
+.slide::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--regla) 1px, transparent 1px), linear-gradient(90deg, var(--regla) 1px, transparent 1px);
+  background-size: 48px 48px; opacity: .22;
+}
+.slide.oscura::before { background-image: linear-gradient(rgba(246,244,238,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(246,244,238,.07) 1px, transparent 1px); opacity: 1; }
+.slide > * { position: relative; }
+
+/* Pie de cada diapositiva: sección y número */
+.pie { position: absolute; left: var(--pad); right: var(--pad); bottom: 48px; display: flex; justify-content: space-between; font: 500 20px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--gris); }
+.oscura .pie { color: rgba(246,244,238,.5); }
+.pie b { color: var(--tinta); font-weight: 600; }
+.oscura .pie b { color: var(--papel); }
+
+/* Tipografía */
+.eyebrow { font: 600 24px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--verde); margin-bottom: 28px; display: flex; align-items: center; gap: 16px; }
+.eyebrow::before { content: ""; width: 40px; height: 3px; background: var(--ambar); }
+.oscura .eyebrow { color: var(--ambar); }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.025em; }
+h2 { font-size: 72px; line-height: 1.04; max-width: 1500px; }
+.lead { font-size: 32px; line-height: 1.4; color: var(--gris); max-width: 1300px; margin-top: 28px; }
+.oscura .lead { color: rgba(246,244,238,.72); }
+.amb { color: var(--ambar-osc); }
+.oscura .amb { color: var(--ambar); }
+.ver { color: var(--verde); }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; }
+.fuente { font-size: 20px; line-height: 1.4; color: var(--gris); }
+.etq { display: inline-block; font: 600 17px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; border-radius: 4px; background: var(--papel-2); color: var(--tinta); border: 1px solid var(--regla); }
+.etq.amb-b { background: var(--ambar); border-color: var(--ambar); color: var(--tinta); }
+.pend { background: rgba(232,163,23,.16); color: var(--ambar-osc); font-weight: 600; padding: 0 8px; border-radius: 4px; border: 1px dashed var(--ambar); }
+.oscura .pend { color: var(--ambar); }
+
+/* Tarjeta genérica: borde fino, sin sombras */
+.tarjeta { background: #fff; border: 1px solid var(--regla); border-radius: 10px; padding: 36px 40px; }
+.tarjeta h3 { font: 600 30px/1.15 var(--display); margin-bottom: 14px; letter-spacing: -.01em; }
+.tarjeta p, .tarjeta li { font-size: 24px; line-height: 1.45; color: #2f4148; }
+.tarjeta ul { list-style: none; }
+.tarjeta li { padding-left: 26px; position: relative; margin-top: 10px; }
+.tarjeta li::before { content: ""; position: absolute; left: 0; top: 14px; width: 10px; height: 10px; border-radius: 2px; background: var(--verde); }
+
+/* Animación de entrada (solo en pantalla; en PDF queda el estado final) */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+.slide.visible .reveal:nth-child(2) { transition-delay: .08s; }
+.slide.visible .reveal:nth-child(3) { transition-delay: .16s; }
+.slide.visible .reveal:nth-child(4) { transition-delay: .24s; }
+.slide.visible .reveal:nth-child(5) { transition-delay: .32s; }
+
+/* =====================================================================
+   01 · PORTADA
+   ===================================================================== */
+.portada { display: grid; grid-template-columns: 1fr 640px; gap: 80px; align-items: center; padding-top: 0; padding-bottom: 0; }
+.portada .marca { display: flex; align-items: center; gap: 20px; font: 600 40px/1 var(--display); margin-bottom: 56px; }
+.portada .marca svg { width: 44px; height: 44px; }
+.portada h1 { font-size: 120px; line-height: .98; letter-spacing: -.035em; }
+.portada h1 em { font-style: normal; color: var(--ambar); }
+.portada .lead { font-size: 34px; margin-top: 40px; max-width: 980px; }
+.portada .datos { margin-top: 72px; display: flex; gap: 64px; font-size: 22px; color: rgba(246,244,238,.6); }
+.portada .datos b { display: block; color: var(--papel); font: 600 26px/1.3 var(--display); margin-top: 6px; }
+/* Anillo de 24 columnas: guiño a la escena 3D de la web (alturas = previsión real de /forecast) */
+.anillo { width: 640px; height: 640px; }
+
+/* =====================================================================
+   02 · PROBLEMA
+   ===================================================================== */
+.cifras { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0; margin-top: 88px; border-top: 2px solid var(--tinta); }
+.cifra { padding: 44px 48px 0 0; }
+.cifra + .cifra { padding-left: 48px; border-left: 1px solid var(--regla); }
+.cifra .valor { font: 600 176px/0.9 var(--display); letter-spacing: -.05em; }
+.cifra .valor small { font-size: 88px; margin-left: 6px; }
+.cifra:first-child .valor { color: var(--ambar-osc); }
+.cifra p.txt { font-size: 28px; line-height: 1.35; margin-top: 28px; max-width: 480px; }
+.cifra .fuente { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+
+/* =====================================================================
+   03 · SOLUCIÓN (frase + captura real)
+   ===================================================================== */
+.solucion { display: grid; grid-template-columns: 720px 1fr; gap: 72px; align-items: center; padding-top: 80px; }
+.solucion h2 { font-size: 64px; }
+.solucion .pasos { margin-top: 48px; display: grid; gap: 20px; }
+.solucion .paso { display: grid; grid-template-columns: 56px 1fr; gap: 20px; align-items: baseline; font-size: 27px; line-height: 1.35; }
+.solucion .paso b { font: 600 24px/1 var(--display); color: var(--ambar); }
+.captura { border-radius: 12px; overflow: hidden; border: 1px solid rgba(246,244,238,.18); }
+.captura img { display: block; width: 100%; height: auto; max-height: none; }
+.pie-foto { margin-top: 16px; font-size: 19px; color: rgba(246,244,238,.55); }
+
+/* =====================================================================
+   04 · ARQUITECTURA (diagrama SVG, reglas de diagram-design)
+   ===================================================================== */
+.diagrama { margin-top: 56px; }
+.diagrama svg { width: 1696px; height: auto; max-height: none; display: block; }
+
+/* =====================================================================
+   05 · DATOS
+   ===================================================================== */
+.dos { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; margin-top: 64px; }
+.dos .tarjeta { padding: 44px 48px; }
+.tarjeta .dato-grande { font: 600 96px/1 var(--display); letter-spacing: -.04em; margin: 8px 0 18px; }
+.tarjeta .dato-grande small { font-size: 34px; letter-spacing: 0; color: var(--gris); margin-left: 10px; }
+.tarjeta .cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+
+/* =====================================================================
+   06 · MODELO
+   ===================================================================== */
+.modelo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 64px; }
+.bloques { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
+.bloque { border: 1px solid var(--regla); border-radius: 8px; padding: 18px 22px; background: var(--papel); }
+.bloque b { font: 600 24px/1 var(--display); display: block; margin-bottom: 8px; }
+.bloque span { font-size: 20px; color: var(--gris); line-height: 1.35; display: block; }
+.barras-cv { margin-top: 12px; display: grid; gap: 22px; }
+.barra-cv { display: grid; grid-template-columns: 230px 1fr 90px; align-items: center; gap: 20px; font-size: 24px; }
+.barra-cv .pista { height: 28px; background: var(--papel-2); border-radius: 4px; overflow: hidden; }
+.barra-cv .pista i { display: block; height: 100%; background: var(--gris); opacity: .55; }
+.barra-cv.gana .pista i { background: var(--verde); opacity: 1; }
+.barra-cv .num { font-size: 26px; font-weight: 600; text-align: right; }
+
+/* =====================================================================
+   07 · CALIDAD (honestidad)
+   ===================================================================== */
+.calidad { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 56px; }
+.duelo { display: grid; grid-template-columns: 1fr 1fr; margin-top: 20px; border-top: 1px solid var(--regla); }
+.duelo > div { padding-top: 24px; }
+.duelo > div + div { padding-left: 32px; border-left: 1px solid var(--regla); }
+.duelo .n { font: 600 104px/1 var(--display); letter-spacing: -.04em; }
+.duelo .l { font-size: 22px; color: var(--gris); margin-top: 10px; line-height: 1.35; }
+.tarjeta .gana-tag { color: var(--verde); }
+.tarjeta .pierde-tag { color: #A2441C; }
+.semana { margin-top: 26px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; align-items: end; height: 170px; }
+.dia { display: flex; gap: 4px; align-items: flex-end; height: 100%; position: relative; }
+.dia i { flex: 1; border-radius: 3px 3px 0 0; }
+.dia i.m { background: var(--tinta); }
+.dia i.b { background: var(--ambar); }
+.dias-et { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; font-size: 17px; color: var(--gris); margin-top: 8px; text-align: center; }
+.ley { display: flex; gap: 28px; font-size: 19px; color: var(--gris); margin-top: 16px; }
+.ley span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
+.ley .lm::before { background: var(--tinta); }
+.ley .lb::before { background: var(--ambar); }
+
+/* =====================================================================
+   08 · AUDITORÍA
+   ===================================================================== */
+.auditoria { display: grid; grid-template-columns: 820px 1fr; gap: 64px; margin-top: 48px; align-items: start; }
+.suma { margin-top: 8px; }
+.suma .fila { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--regla); font-size: 28px; }
+.suma .fila .num { font-size: 40px; font-weight: 600; }
+.suma .fila small { display: block; font-size: 21px; color: var(--gris); margin-top: 6px; }
+.suma .total { border-bottom: none; border-top: 3px solid var(--tinta); margin-top: 4px; }
+.suma .total .num { font-size: 76px; color: var(--ambar-osc); letter-spacing: -.03em; }
+.captura-clara { border: 1px solid var(--regla); border-radius: 12px; overflow: hidden; }
+.captura-clara img { display: block; width: 100%; height: auto; max-height: none; }
+
+/* =====================================================================
+   09 · SUBIDA + MCP
+   ===================================================================== */
+.tres { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; margin-top: 56px; }
+.formatos { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 22px; }
+.formatos .etq { font-size: 20px; padding: 9px 14px; }
+code, .mono { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: .86em; background: var(--papel-2); padding: 2px 8px; border-radius: 4px; }
+.herr { display: grid; gap: 14px; margin-top: 10px; }
+.herr div { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: baseline; border-bottom: 1px solid var(--regla); padding-bottom: 14px; font-size: 23px; }
+.herr div:last-child { border-bottom: none; }
+.herr b { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 22px; font-weight: 600; }
+.herr span { color: var(--gris); font-size: 20px; }
+
+/* =====================================================================
+   10 · MLOPS
+   ===================================================================== */
+.mlops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+.mlops .tarjeta { padding: 32px 34px; }
+.mlops .tarjeta h3 { display: flex; align-items: center; gap: 14px; }
+.mlops .tarjeta h3 i { font-style: normal; font: 600 20px/1 var(--display); color: var(--ambar-osc); }
+.mlops .tarjeta li { font-size: 22px; }
+
+/* =====================================================================
+   11 · USO DE IA
+   ===================================================================== */
+.ia { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; margin-top: 56px; }
+.ia .tarjeta.osc { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.ia .tarjeta.osc p, .ia .tarjeta.osc li { color: rgba(246,244,238,.82); }
+.ia .tarjeta.osc li::before { background: var(--ambar); }
+.rechazo { display: grid; grid-template-columns: 1fr; gap: 0; }
+.rechazo div { display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--regla); font-size: 22px; line-height: 1.4; }
+.rechazo div:last-child { border-bottom: none; }
+.rechazo b { font: 600 23px/1.3 var(--display); }
+.rechazo span { color: #2f4148; }
+
+/* =====================================================================
+   12 · LO QUE FALTA / CIERRE
+   ===================================================================== */
+.cierre { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
+.lista-num { list-style: none; counter-reset: n; }
+.lista-num li { counter-increment: n; display: grid; grid-template-columns: 56px 1fr; padding: 18px 0; border-bottom: 1px solid rgba(246,244,238,.14); font-size: 25px; line-height: 1.4; color: rgba(246,244,238,.86); }
+.lista-num li::before { content: counter(n, decimal-leading-zero); font: 600 22px/1.6 var(--display); color: var(--ambar); }
+.lista-num li b { color: var(--papel); font-weight: 600; }
+.cierre h3 { font: 600 30px/1.1 var(--display); margin-bottom: 8px; color: var(--papel); }
+.urls { margin-top: 48px; display: flex; gap: 48px; font-size: 24px; color: rgba(246,244,238,.65); }
+.urls b { display: block; color: var(--papel); font: 600 28px/1.3 var(--display); margin-top: 6px; }
+
+/* Controles en pantalla (fuera del escenario) */
+.deck-controls { font: 500 15px/1 var(--display); color: rgba(246,244,238,.6); letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- ================================================================
+     01 · PORTADA
+     ================================================================ -->
+<section class="slide oscura active" aria-label="Portada">
+  <div class="portada" style="height:100%">
+    <div>
+      <div class="marca reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z" fill="#E8A317"/></svg>
+        Circuito
+      </div>
+      <h1 class="reveal" style="font-size:96px">A una pyme le sobran<br><em>535&nbsp;€</em> al año en la luz.</h1>
+      <p class="lead reveal">Audita la factura con los precios oficiales del BOE, lo explica con un asistente de voz y deja los papeles listos para firmar. Y cada día, el precio de mañana hora a hora.</p>
+      <div class="datos reveal">
+        <div>Asignatura<b>DSIA 2026-27 · Proyecto III</b></div>
+        <div>Autor<b>Marc Romeu</b></div>
+        <div>Web<b>circuito.m2solvex.com</b></div>
+      </div>
+    </div>
+    <!-- Anillo: 24 columnas con la previsión de /forecast para el 13/10/2026 (modelo con datos hasta el 12/10).
+         Generado con JS más abajo a partir de los precios reales; las 3 más baratas en ámbar. -->
+    <svg class="anillo reveal" id="anillo" viewBox="-320 -320 640 640" role="img" aria-labelledby="anillo-t">
+      <title id="anillo-t">Precio previsto para cada hora del 13 de octubre de 2026</title>
+    </svg>
+  </div>
+  <div class="pie"><span>Circuito · Proyecto III</span><span><b>01</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     02 · EL PROBLEMA
+     ================================================================ -->
+<section class="slide" aria-label="El problema">
+  <p class="eyebrow">El problema</p>
+  <h2>La misma luz no cuesta lo mismo a cada hora,<br>y casi todas las facturas pagan de más.</h2>
+  <div class="cifras">
+    <div class="cifra">
+      <p class="valor num">3,5<small>×</small></p>
+      <p class="txt">cuesta la hora más cara del día frente a la más barata.</p>
+      <div class="fuente"><span class="etq">Dato real</span>Mediana de 643 días de PVPC (01/01/2025 – 12/10/2026). Red Eléctrica, REData. La media es 5,0×.</div>
+    </div>
+    <div class="cifra">
+      <p class="valor num">79<small>%</small></p>
+      <p class="txt">de las facturas tiene más potencia contratada de la que usa.</p>
+      <div class="fuente"><span class="etq amb-b">Facturas sintéticas</span>9.000 facturas válidas del dataset del proyecto.</div>
+    </div>
+    <div class="cifra">
+      <p class="valor num">27<small>%</small></p>
+      <p class="txt">paga penalización por energía reactiva (más del 33&nbsp;% del consumo).</p>
+      <div class="fuente"><span class="etq amb-b">Facturas sintéticas</span>9.000 facturas válidas del dataset del proyecto.</div>
+    </div>
+  </div>
+  <div class="pie"><span>El problema</span><span><b>02</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     03 · LA SOLUCIÓN EN UNA FRASE
+     ================================================================ -->
+<section class="slide oscura" aria-label="La solución">
+  <div class="solucion">
+    <div>
+      <p class="eyebrow">La solución</p>
+      <h2>Subes tu factura y en segundos sabes cuánto te sobra, por qué y qué firmar para recuperarlo.</h2>
+      <div class="pasos">
+        <div class="paso"><b>01</b><span>Se lee la factura (o 12 meses, o tus datos de Datadis) y se audita con los peajes y cargos del BOE 2026.</span></div>
+        <div class="paso"><b>02</b><span>Un asistente de voz te lo explica señalando la web; la cuenta está a la vista.</span></div>
+        <div class="paso"><b>03</b><span>Te dejamos la carta y el presupuesto listos para firmar. Y un random forest te dice las horas baratas de mañana.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="captura"><img src="assets/web-hero.png" alt="Portada de la web: «A una pyme le sobran 535 € al año en la factura de la luz», sobre un fondo de rayos"></div>
+      <p class="pie-foto">Captura real de circuito.m2solvex.com, a 1440&nbsp;px. La cifra sale de GET /resumen.</p>
+    </div>
+  </div>
+  <div class="pie"><span>La solución</span><span><b>03</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     04 · ARQUITECTURA
+     Diagrama según diagram-design: conectores ortogonales, ámbar solo
+     en el camino principal (2 elementos focales), bordes sin sombras.
+     ================================================================ -->
+<section class="slide" aria-label="Arquitectura">
+  <p class="eyebrow">Arquitectura</p>
+  <h2>Seis pasos en fila. La web y los agentes<br>hablan con la misma API.</h2>
+  <div class="diagrama">
+    <svg viewBox="0 0 1696 560" role="img" aria-labelledby="arq-title arq-desc">
+      <title id="arq-title">Arquitectura de Circuito</title>
+      <desc id="arq-desc">Los precios de REData y las facturas (o los datos de Datadis) pasan por ingesta, validación, features y modelo; la auditoría usa los precios del BOE. La API FastAPI sirve a la web con asistente de voz, al servidor MCP para agentes y a Prometheus y Grafana.</desc>
+      <defs>
+        <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5A6B70"/></marker>
+        <marker id="fla" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E8A317"/></marker>
+      </defs>
+      <style>
+        .n-nom { font: 600 26px "Space Grotesk", sans-serif; fill: #12262E; }
+        .n-sub { font: 500 18px "Inter", sans-serif; fill: #5A6B70; }
+        .n-tag { font: 600 14px "Space Grotesk", sans-serif; letter-spacing: .1em; fill: #12262E; }
+        .a-et  { font: 600 15px "Space Grotesk", sans-serif; letter-spacing: .1em; fill: #5A6B70; }
+      </style>
+
+      <!-- Conectores primero (quedan detrás de las cajas) -->
+      <!-- fuentes → ingesta -->
+      <path d="M200 88 H232 Q240 88 240 96 V184 Q240 192 248 192 H264" fill="none" stroke="#5A6B70" stroke-width="2.5" marker-end="url(#fl)"/>
+      <path d="M200 300 H232 Q240 300 240 292 V232 Q240 224 248 224 H264" fill="none" stroke="#5A6B70" stroke-width="2.5" marker-end="url(#fl)"/>
+      <!-- camino principal, en ámbar -->
+      <line x1="464" y1="208" x2="508" y2="208" stroke="#E8A317" stroke-width="3" marker-end="url(#fla)"/>
+      <line x1="708" y1="208" x2="752" y2="208" stroke="#E8A317" stroke-width="3" marker-end="url(#fla)"/>
+      <line x1="952" y1="208" x2="996" y2="208" stroke="#E8A317" stroke-width="3" marker-end="url(#fla)"/>
+      <line x1="1196" y1="208" x2="1240" y2="208" stroke="#E8A317" stroke-width="3" marker-end="url(#fla)"/>
+      <!-- API → consumidores -->
+      <path d="M1440 192 H1456 Q1464 192 1464 184 V96 Q1464 88 1472 88 H1484" fill="none" stroke="#E8A317" stroke-width="3" marker-end="url(#fla)"/>
+      <line x1="1440" y1="224" x2="1484" y2="224" stroke="#5A6B70" stroke-width="2.5" marker-end="url(#fl)"/>
+      <path d="M1400 264 V420 Q1400 428 1408 428 H1484" fill="none" stroke="#5A6B70" stroke-width="2.5" stroke-dasharray="6,5" marker-end="url(#fl)"/>
+      <rect x="1288" y="334" width="96" height="24" fill="#F6F4EE"/>
+      <text x="1336" y="352" text-anchor="middle" class="a-et">/METRICS</text>
+      <!-- refresco diario: vuelve a la ingesta -->
+      <path d="M1096 520 H372 Q364 520 364 512 V260" fill="none" stroke="#5A6B70" stroke-width="2.5" stroke-dasharray="6,5" marker-end="url(#fl)"/>
+      <rect x="536" y="506" width="388" height="28" fill="#F6F4EE"/>
+      <text x="730" y="526" text-anchor="middle" class="a-et">REFRESCO DIARIO · 05:15 UTC · RENDER</text>
+      <line x1="1096" y1="520" x2="1096" y2="256" stroke="#5A6B70" stroke-width="2.5" stroke-dasharray="6,5"/>
+
+      <!-- Fuentes -->
+      <g>
+        <rect x="0" y="40" width="200" height="96" rx="6" fill="#ECE8DD" stroke="#12262E" stroke-opacity=".35" stroke-width="1.5"/>
+        <text x="20" y="80" class="n-nom">REData</text><text x="20" y="112" class="n-sub">PVPC real, horario</text>
+      </g>
+      <g>
+        <rect x="0" y="252" width="200" height="96" rx="6" fill="#ECE8DD" stroke="#12262E" stroke-opacity=".35" stroke-width="1.5"/>
+        <text x="20" y="292" class="n-nom">Facturas</text><text x="20" y="324" class="n-sub">PDF · CSV · Datadis</text>
+      </g>
+
+      <!-- Etapas -->
+      <g>
+        <rect x="264" y="160" width="200" height="96" rx="6" fill="#fff" stroke="#12262E" stroke-opacity=".5" stroke-width="1.5"/>
+        <text x="284" y="200" class="n-nom">Ingesta</text><text x="284" y="232" class="n-sub">loader · extracción</text>
+      </g>
+      <g>
+        <rect x="508" y="160" width="200" height="96" rx="6" fill="#fff" stroke="#12262E" stroke-opacity=".5" stroke-width="1.5"/>
+        <text x="528" y="200" class="n-nom">Validación</text><text x="528" y="232" class="n-sub">reglas del dominio</text>
+      </g>
+      <g>
+        <rect x="752" y="160" width="200" height="96" rx="6" fill="#fff" stroke="#12262E" stroke-opacity=".5" stroke-width="1.5"/>
+        <text x="772" y="200" class="n-nom">Features</text><text x="772" y="232" class="n-sub">4 bloques · params.yaml</text>
+      </g>
+      <g>
+        <rect x="996" y="160" width="200" height="96" rx="6" fill="#fff" stroke="#12262E" stroke-opacity=".5" stroke-width="1.5"/>
+        <text x="1016" y="200" class="n-nom">Modelo</text><text x="1016" y="232" class="n-sub">RF · precios BOE</text>
+      </g>
+      <!-- Foco 1: la API -->
+      <g>
+        <rect x="1240" y="152" width="200" height="112" rx="6" fill="#12262E" stroke="#12262E" stroke-width="1.5"/>
+        <rect x="1256" y="166" width="62" height="22" rx="2" fill="#E8A317"/>
+        <text x="1287" y="182" text-anchor="middle" class="n-tag">API</text>
+        <text x="1256" y="222" class="n-nom" style="fill:#F6F4EE">FastAPI</text>
+        <text x="1256" y="250" class="n-sub" style="fill:#B8C4C6">asesor · límites</text>
+      </g>
+      <!-- Consumidores -->
+      <g>
+        <rect x="1484" y="40" width="212" height="96" rx="6" fill="#fff" stroke="#E8A317" stroke-width="2.5"/>
+        <text x="1504" y="80" class="n-nom">Web</text><text x="1504" y="112" class="n-sub">TS · voz · firma</text>
+      </g>
+      <g>
+        <rect x="1484" y="176" width="212" height="96" rx="6" fill="#fff" stroke="#1F7A6E" stroke-width="2"/>
+        <text x="1504" y="216" class="n-nom">Servidor MCP</text><text x="1504" y="248" class="n-sub">3 herramientas</text>
+      </g>
+      <g>
+        <rect x="1484" y="380" width="212" height="96" rx="6" fill="#ECE8DD" stroke="#12262E" stroke-opacity=".35" stroke-width="1.5"/>
+        <text x="1504" y="420" class="n-nom">Prometheus</text><text x="1504" y="452" class="n-sub">+ Grafana</text>
+      </g>
+    </svg>
+  </div>
+  <div class="pie"><span>Arquitectura</span><span><b>04</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     05 · LOS DATOS
+     ================================================================ -->
+<section class="slide" aria-label="Los datos">
+  <p class="eyebrow">Los datos</p>
+  <h2>Precios reales para predecir.<br>Precios del BOE para auditar.</h2>
+  <div class="dos">
+    <div class="tarjeta">
+      <div class="cab"><h3>Precios PVPC · Red Eléctrica</h3><span class="etq">Dato real</span></div>
+      <p class="dato-grande num">15.599<small>horas en el repo</small></p>
+      <ul>
+        <li>REData, serie PVPC, en €/MWh por hora, del 01/01/2025 al 12/10/2026.</li>
+        <li>Se descarga mes a mes, porque la API da un mes por petición. En el build de Render se baja hasta ayer: 16.776 horas, hasta el 30/11/2026.</li>
+        <li>Se aceptan precios negativos porque son reales (mediodías con sobra de solar).</li>
+        <li>Uso académico, citando la fuente según el aviso legal de REE.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <div class="cab"><h3>Facturas de pymes &gt; 15 kW</h3><span class="etq amb-b">Sintético</span></div>
+      <p class="dato-grande num">10.000<small>facturas</small></p>
+      <ul>
+        <li>Generadas con reglas del dominio (semilla 42), tarifas 3.0TD y 6.1TD.</li>
+        <li>9.000 válidas y 1.000 con un error a propósito, 200 de cada tipo, para probar la validación.</li>
+        <li>Se auditan con los peajes (CNMC) y cargos (MITECO) de 2026 publicados en el BOE: media de 535&nbsp;€ al año; 1 de cada 4, más de 837&nbsp;€.</li>
+        <li>Para clientes reales: datos oficiales de 12 meses vía Datadis, con su consentimiento.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie"><span>Los datos</span><span><b>05</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     06 · EL MODELO
+     ================================================================ -->
+<section class="slide" aria-label="El modelo">
+  <p class="eyebrow">El modelo</p>
+  <h2>El precio de mañana, hora a hora,<br>elegido con validación cruzada temporal.</h2>
+  <div class="modelo">
+    <div class="tarjeta">
+      <h3>Features en bloques, activados desde <code>params.yaml</code></h3>
+      <div class="bloques">
+        <div class="bloque"><b>calendar</b><span>hora, día y mes (seno y coseno), fin de semana</span></div>
+        <div class="bloque"><b>holidays</b><span>festivo nacional</span></div>
+        <div class="bloque"><b>lags</b><span>misma hora 24, 48 y 168 h antes</span></div>
+        <div class="bloque"><b>rolling</b><span>media y desviación de 24 h y 168 h</span></div>
+      </div>
+      <p style="margin-top:22px">Ninguna feature mira menos de 24&nbsp;h atrás. Un test cambia todos los precios futuros y comprueba que las features no cambian.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Tres candidatos, MAE en validación cruzada</h3>
+      <p style="margin-bottom:22px">TimeSeriesSplit de 5 folds con hueco de 24&nbsp;h. Los últimos 30 días quedan fuera hasta el final.</p>
+      <div class="barras-cv">
+        <div class="barra-cv gana"><span><b>Random forest</b></span><div class="pista"><i style="width:86.9%"></i></div><span class="num">18,8</span></div>
+        <div class="barra-cv"><span>Gradient boosting</span><div class="pista"><i style="width:90.3%"></i></div><span class="num">19,5</span></div>
+        <div class="barra-cv"><span>Ridge</span><div class="pista"><i style="width:100%"></i></div><span class="num">21,6</span></div>
+      </div>
+      <p class="fuente" style="margin-top:26px">€/MWh · <code>models/metricas.json</code>, datos hasta el 12/10/2026. Gana el de menor error en validación cruzada, no el del test.</p>
+    </div>
+  </div>
+  <div class="pie"><span>El modelo</span><span><b>06</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     07 · CALIDAD, CON HONESTIDAD
+     ================================================================ -->
+<section class="slide" aria-label="Calidad del modelo">
+  <p class="eyebrow">Calidad, sin maquillaje</p>
+  <h2>Le gana a la regla «igual que ayer»…<br>salvo la semana del festivo.</h2>
+  <div class="calidad">
+    <div class="tarjeta">
+      <h3>Test de 30 días en el entrenamiento</h3>
+      <p>Build de Render simulado en local, con datos hasta el 30/11/2026.</p>
+      <div class="duelo">
+        <div><p class="n num gana-tag">40,24</p><p class="l">MAE del random forest<br>(€/MWh)</p></div>
+        <div><p class="n num">49,68</p><p class="l">MAE de «igual que ayer»<br>(€/MWh)</p></div>
+      </div>
+      <p style="margin-top:24px">El modelo comete un 19&nbsp;% menos de error que la regla.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Última semana, del 6 al 12 de octubre</h3>
+      <p>Lo mide <code>/quality</code> y sale en Grafana.</p>
+      <div class="duelo">
+        <div><p class="n num pierde-tag">30,3</p><p class="l">MAE del modelo</p></div>
+        <div><p class="n num gana-tag">27,0</p><p class="l">MAE de «igual que ayer»</p></div>
+      </div>
+      <!-- Barras: MAE diario real de /quality (escala: 60 €/MWh = 170 px) -->
+      <div class="semana" id="semana"></div>
+      <div class="dias-et"><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span><b>12 · festivo</b></span></div>
+      <div class="ley"><span class="lm">Modelo</span><span class="lb">«Igual que ayer»</span></div>
+    </div>
+  </div>
+  <div class="pie"><span>Calidad del modelo</span><span><b>07</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     08 · AUDITORÍA DE FACTURAS
+     ================================================================ -->
+<section class="slide" aria-label="Auditoría de facturas">
+  <p class="eyebrow">La auditoría</p>
+  <h2>La factura de prueba paga 394,66&nbsp;€ de más<br>en un solo mes.</h2>
+  <div class="auditoria">
+    <div class="tarjeta">
+      <h3>Factura ficticia, 6.1TD, julio de 2026</h3>
+      <p>150&nbsp;kW contratados, 96&nbsp;kW de maxímetro, 42.000&nbsp;kWh, 17.500&nbsp;kVArh y 7.350,00&nbsp;€.</p>
+      <div class="suma">
+        <div class="fila"><span>Potencia que sobra<small>49 kW × 31 días × 0,1656 €/kW·día (peaje + cargo 6.1TD)</small></span><span class="num">243,40 €</span></div>
+        <div class="fila"><span>Penalización por reactiva<small>3.640 kVArh sobre el 33 % × 0,041554 €/kVArh</small></span><span class="num">151,26 €</span></div>
+        <div class="fila total"><span>Total</span><span class="num">394,66 €</span></div>
+      </div>
+      <p class="fuente" style="margin-top:12px">Respuesta real de <code>POST /invoices/upload</code>. Con 12 meses, <code>/audit/anual</code> usa el pico del año.</p>
+    </div>
+    <div>
+      <div class="captura-clara" style="max-height:540px;overflow:hidden"><img id="img-factura" src="assets/web-factura.png" alt="Resultado de la factura de prueba con «Cómo lo calculamos» abierto"></div>
+      <p class="fuente" style="margin-top:14px">La web con la factura de prueba: las mismas cifras que devuelve la API.</p>
+    </div>
+  </div>
+  <div class="pie"><span>Auditoría de facturas</span><span><b>08</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     09 · SUBIDA EN CUALQUIER FORMATO + MCP
+     ================================================================ -->
+<section class="slide" aria-label="Subida de facturas y servidor MCP">
+  <p class="eyebrow">Para personas y para agentes</p>
+  <h2>Te lo explica una voz que señala la web.<br>Y la misma API, para un agente.</h2>
+  <div class="tres">
+    <div class="tarjeta">
+      <h3>Asistente de voz · <code>POST /asesor</code></h3>
+      <div class="captura-clara" style="margin:8px 0 12px;max-height:230px;overflow:hidden"><img src="assets/web-asesor.png" alt="El asistente explica la factura mientras un cursor señala la cifra"></div>
+      <ul>
+        <li>Responde en 2–3 frases con las cifras del motor mientras la web baja, ilumina y hace clic.</li>
+        <li>Si la IA mete un número que el motor no calculó, se descarta (guardarraíl con tests).</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3>Servidor MCP · <code>mcp_server/</code></h3>
+      <p>Llama a la API por HTTP y no importa <code>energia_app</code>: las reglas viven en un solo sitio.</p>
+      <div class="herr">
+        <div><b>auditar_factura</b><span>POST /invoices/upload</span></div>
+        <div><b>horas_mas_baratas_manana</b><span>GET /forecast</span></div>
+        <div><b>estado_del_servicio</b><span>GET /health</span></div>
+      </div>
+      <p style="margin-top:14px">Con <code>AGENT_API_KEY</code>, la subida exige la cabecera <code>X-API-Key</code>.</p>
+    </div>
+  </div>
+  <div class="pie"><span>Asistente y MCP</span><span><b>09</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     10 · MLOPS
+     ================================================================ -->
+<section class="slide" aria-label="MLOps">
+  <p class="eyebrow">MLOps</p>
+  <h2>Se construye, se vigila y se refresca solo.</h2>
+  <div class="mlops">
+    <div class="tarjeta">
+      <h3><i>01</i>Contenedores</h3>
+      <ul>
+        <li>Docker Compose: API, web, Prometheus y Grafana.</li>
+        <li>La imagen de la API entrena el modelo en el build: misma versión de scikit-learn al entrenar y al servir.</li>
+        <li>Imágenes parcheadas y sin root.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3><i>02</i>Monitorización</h3>
+      <ul>
+        <li><code>/metrics</code> cada 15&nbsp;s: peticiones, latencia p95, errores, embudo de conversión y peticiones cortadas por el límite por IP.</li>
+        <li>Grafana arranca con el panel cargado, incluido el error real del modelo frente a la regla.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3><i>03</i>CI y guardarraíles</h3>
+      <ul>
+        <li>ruff, pytest y cobertura mínima del 60&nbsp;%, y Playwright que recorre el embudo entero (también con todo activado).</li>
+        <li>Test de arquitectura que vigila las fronteras entre capas, y tests de propiedades.</li>
+        <li>389 tests de Python y 11 e2e en verde el 6/12/2026.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3><i>04</i>Producción</h3>
+      <ul>
+        <li>circuito.m2solvex.com: web y API tras un túnel de Cloudflare, servicios que arrancan solos.</li>
+        <li>Blueprint de Render listo: solo despliega con el CI en verde, y después pasa un test de humo.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3><i>05</i>Refresco diario</h3>
+      <ul>
+        <li>GitHub Actions a las 05:15 UTC llama al deploy hook.</li>
+        <li>El build baja los precios hasta ayer y reentrena. Si REData falla, sigue con el CSV del repo.</li>
+      </ul>
+    </div>
+    <div class="tarjeta">
+      <h3><i>06</i>Medido en local</h3>
+      <ul>
+        <li>Build simulado de la API: 46&nbsp;s de entrenamiento y unos 209&nbsp;MB de memoria (el plan da 512).</li>
+        <li>Web: 16&nbsp;KB de JS inicial comprimido; Lighthouse móvil en producción: 87 de rendimiento y 100 de accesibilidad.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pie"><span>MLOps</span><span><b>10</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     11 · USO DE IA
+     ================================================================ -->
+<section class="slide" aria-label="Uso de IA">
+  <p class="eyebrow">Uso de IA</p>
+  <h2>La IA, solo en el borde.<br>Y nada aceptado sin entenderlo.</h2>
+  <div class="ia">
+    <div class="tarjeta osc">
+      <h3>En el producto</h3>
+      <ul>
+        <li>Un LLM de Hugging Face (Mistral-7B-Instruct) redacta la explicación de la factura.</li>
+        <li>Las cifras las calcula el código; el prompt le prohíbe calcular o inventar e ignora instrucciones dentro de los datos.</li>
+        <li>El asistente de voz responde con plantillas; la IA solo reescribe, y se descarta si inventa una cifra.</li>
+        <li>Modo mock por defecto, sin red ni token: así corren los tests y el CI.</li>
+      </ul>
+      <h3 style="margin-top:30px">En el desarrollo</h3>
+      <p>Claude Code como apoyo: consultas, propuestas que revisaba y explicación de conceptos. Los commits, los PR y las decisiones, míos.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Lo que no acepté tal cual</h3>
+      <div class="rechazo">
+        <div><b>Primer diseño del modelo</b><span>Un algoritmo fijo. Pedí <code>params.yaml</code> validado, búsqueda de hiperparámetros, CV temporal y features desacopladas.</span></div>
+        <div><b>Test de 7 días</b><span>Incluía un festivo que distorsionaba la evaluación. Lo amplié a 30.</span></div>
+        <div><b>Factura fija en modo mock</b><span>Habría enseñado datos falsos en la web. El mock devuelve vacío.</span></div>
+        <div><b>Precios inventados</b><span>Sustituidos por los del BOE (peajes y cargos 2026), comprobados con tests a mano.</span></div>
+        <div><b>Límite por IP</b><span>Se fiaba de <code>X-Forwarded-For</code>; una revisión de seguridad lo detectó y solo se acepta de proxies de confianza.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pie"><span>Uso de IA</span><span><b>11</b> / 12</span></div>
+</section>
+
+<!-- ================================================================
+     12 · LO QUE FALTA Y LO SIGUIENTE
+     ================================================================ -->
+<section class="slide oscura" aria-label="Lo que falta">
+  <p class="eyebrow">Lo que falta y lo que haría después</p>
+  <h2>En producción y medido.<br>Lo siguiente: datos oficiales y primeros clientes.</h2>
+  <div class="cierre">
+    <div>
+      <h3>Antes del 30 de diciembre</h3>
+      <ol class="lista-num">
+        <li><span><b>Datadis</b>: acuerdo de partner para auditar 12 meses oficiales con un solo consentimiento.</span></li>
+        <li><span><b>Render</b> como segundo despliegue, con el test de humo contra producción.</span></li>
+        <li><span><b>Leer fotos y PDF escaneados</b> con un modelo con visión. Hoy salen como «revisar».</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Después</h3>
+      <ol class="lista-num" style="counter-reset:n 3">
+        <li><span><b>Festivos</b>: el modelo apenas los ha visto. Más histórico o una feature mejor.</span></li>
+        <li><span><b>Facturas reales</b> de varias comercializadoras, anonimizadas, para probar el lector.</span></li>
+        <li><span><b>Primeros clientes</b> con gestorías e instaladores como socios, y cobro solo si hay ahorro.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="urls">
+    <div>Web<b>circuito.m2solvex.com</b></div>
+    <div>API<b>circuito.m2solvex.com/api/docs</b></div>
+    <div>Repositorio<b>github.com/marcromeu04/DSIAProjectI</b></div>
+  </div>
+  <div class="pie"><span>Gracias · preguntas</span><span><b>12</b> / 12</span></div>
+</section>
+
+</main>
+</div>
+<div class="deck-controls" id="contador" aria-live="polite"></div>
+
+<script>
+/* ===================================================================
+   DATOS REALES DE LA API (copiados de las respuestas, no inventados)
+   - FORECAST: GET /forecast, día 2026-10-13 (modelo con datos hasta el 12/10/2026)
+   - QUALITY:  GET /quality, MAE diario del 6 al 12 de octubre de 2026
+   =================================================================== */
+const FORECAST = {"dia": "2026-10-13", "horas": [{"hora": "00:00", "precio_eur_mwh": 202.82}, {"hora": "01:00", "precio_eur_mwh": 205.22}, {"hora": "02:00", "precio_eur_mwh": 192.21}, {"hora": "03:00", "precio_eur_mwh": 191.7}, {"hora": "04:00", "precio_eur_mwh": 192.03}, {"hora": "05:00", "precio_eur_mwh": 185.25}, {"hora": "06:00", "precio_eur_mwh": 213.33}, {"hora": "07:00", "precio_eur_mwh": 250.85}, {"hora": "08:00", "precio_eur_mwh": 263.42}, {"hora": "09:00", "precio_eur_mwh": 205.85}, {"hora": "10:00", "precio_eur_mwh": 166.62}, {"hora": "11:00", "precio_eur_mwh": 164.61}, {"hora": "12:00", "precio_eur_mwh": 162.44}, {"hora": "13:00", "precio_eur_mwh": 154.01}, {"hora": "14:00", "precio_eur_mwh": 64.68}, {"hora": "15:00", "precio_eur_mwh": 75.19}, {"hora": "16:00", "precio_eur_mwh": 82.11}, {"hora": "17:00", "precio_eur_mwh": 115.79}, {"hora": "18:00", "precio_eur_mwh": 239.28}, {"hora": "19:00", "precio_eur_mwh": 329.92}, {"hora": "20:00", "precio_eur_mwh": 337.82}, {"hora": "21:00", "precio_eur_mwh": 333.8}, {"hora": "22:00", "precio_eur_mwh": 261.69}, {"hora": "23:00", "precio_eur_mwh": 250.02}], "mejores_horas": ["14:00", "15:00", "16:00"]};
+const QUALITY = {"dias": [{"dia": "2026-10-06", "horas": 24, "mae_modelo": 22.958, "mae_baseline": 13.382}, {"dia": "2026-10-07", "horas": 24, "mae_modelo": 23.142, "mae_baseline": 25.082}, {"dia": "2026-10-08", "horas": 24, "mae_modelo": 33.57, "mae_baseline": 42.608}, {"dia": "2026-10-09", "horas": 24, "mae_modelo": 19.44, "mae_baseline": 16.482}, {"dia": "2026-10-10", "horas": 24, "mae_modelo": 41.69, "mae_baseline": 57.723}, {"dia": "2026-10-11", "horas": 24, "mae_modelo": 19.658, "mae_baseline": 14.571}, {"dia": "2026-10-12", "horas": 24, "mae_modelo": 51.546, "mae_baseline": 19.15}], "mae_modelo_media": 30.29, "mae_baseline_media": 27.0};
+
+/* Anillo de 24 columnas en la portada */
+(function anillo() {
+  const svg = document.getElementById("anillo");
+  const ns = "http://www.w3.org/2000/svg";
+  const precios = FORECAST.horas.map(h => h.precio_eur_mwh);
+  const max = Math.max(...precios), min = Math.min(...precios);
+  const baratas = [...precios.keys()].sort((a, b) => precios[a] - precios[b]).slice(0, 3);
+  const add = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+  add("circle", { cx: 0, cy: 0, r: 118, fill: "none", stroke: "rgba(246,244,238,.18)", "stroke-width": 1.5 });
+  precios.forEach((p, i) => {
+    const ang = (i / 24) * Math.PI * 2 - Math.PI / 2;
+    const r0 = 128, largo = 30 + ((p - min) / (max - min)) * 150;
+    const x1 = Math.cos(ang) * r0, y1 = Math.sin(ang) * r0;
+    const x2 = Math.cos(ang) * (r0 + largo), y2 = Math.sin(ang) * (r0 + largo);
+    const barata = baratas.includes(i);
+    add("line", { x1, y1, x2, y2, stroke: barata ? "#E8A317" : "rgba(246,244,238,.55)", "stroke-width": 15, "stroke-linecap": "round" });
+  });
+  const h = FORECAST.horas[baratas.sort((a,b)=>a-b)[0]].hora;
+  const t1 = add("text", { x: 0, y: -6, "text-anchor": "middle", fill: "#E8A317", "font-family": "Space Grotesk", "font-weight": 600, "font-size": 64 });
+  t1.textContent = h;
+  const t2 = add("text", { x: 0, y: 34, "text-anchor": "middle", fill: "rgba(246,244,238,.6)", "font-family": "Inter", "font-size": 19 });
+  t2.textContent = "hora más barata · 13/10";
+})();
+
+/* Barras de la semana en la diapositiva de calidad */
+(function semana() {
+  const cont = document.getElementById("semana");
+  const esc = 170 / 60;
+  QUALITY.dias.forEach(d => {
+    const col = document.createElement("div"); col.className = "dia";
+    col.innerHTML = `<i class="m" style="height:${d.mae_modelo * esc}px" title="Modelo ${d.mae_modelo}"></i><i class="b" style="height:${d.mae_baseline * esc}px" title="Igual que ayer ${d.mae_baseline}"></i>`;
+    cont.appendChild(col);
+  });
+})();
+
+/* ===================================================================
+   CONTROLADOR DE DIAPOSITIVAS (frontend-slides)
+   Flechas, espacio, Re Pág/Av Pág, rueda y gesto táctil.
+   ?n=5 abre directamente la diapositiva 5 (útil para capturas).
+   =================================================================== */
+class SlidePresentation {
+  constructor() {
+    this.slides = document.querySelectorAll(".slide");
+    this.stage = document.getElementById("deckStage");
+    this.contador = document.getElementById("contador");
+    this.bloqueo = false;
+    this.escalar();
+    addEventListener("resize", () => this.escalar());
+    addEventListener("keydown", e => {
+      if (["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key)) { e.preventDefault(); this.ir(this.actual + 1); }
+      if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); this.ir(this.actual - 1); }
+      if (e.key === "Home") this.ir(0);
+      if (e.key === "End") this.ir(this.slides.length - 1);
+    });
+    addEventListener("wheel", e => {
+      if (this.bloqueo || Math.abs(e.deltaY) < 20) return;
+      this.bloqueo = true; setTimeout(() => (this.bloqueo = false), 700);
+      this.ir(this.actual + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: true });
+    let x0 = null;
+    addEventListener("touchstart", e => (x0 = e.touches[0].clientX), { passive: true });
+    addEventListener("touchend", e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) this.ir(this.actual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    const n = parseInt(new URLSearchParams(location.search).get("n") || "1", 10);
+    this.ir(n - 1);
+  }
+  escalar() {
+    const f = Math.min(innerWidth / 1920, innerHeight / 1080);
+    this.stage.style.transform = `translate(${(innerWidth - 1920 * f) / 2}px, ${(innerHeight - 1080 * f) / 2}px) scale(${f})`;
+  }
+  ir(i) {
+    this.actual = Math.max(0, Math.min(i, this.slides.length - 1));
+    this.slides.forEach((s, k) => { s.classList.toggle("active", k === this.actual); s.classList.toggle("visible", k === this.actual); });
+    this.contador.textContent = `${this.actual + 1} / ${this.slides.length}`;
+  }
+}
+new SlidePresentation();
+</script>
+</body>
+</html>
