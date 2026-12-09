@@ -81,6 +81,60 @@ class AIClient:
             token=os.getenv("HF_TOKEN") or None,
         )
 
+    def extract_fields(self, texto: str, campos: list[str]) -> dict[str, object]:
+        """Pide a la IA SOLO los campos que faltan, en JSON. En modo mock no inventa: devuelve {}.
+
+        Lo que devuelva se valida después con validator.py, así que una alucinación acaba en «revisar».
+        """
+        if self.mode == "mock" or not campos:
+            return {}
+        if not self.token:
+            raise AIClientError("Falta HF_TOKEN en el entorno (o usa AI_MODE=mock)")
+        from huggingface_hub import InferenceClient
+
+        prompt = (
+            "Del texto de esta factura eléctrica española, devuelve SOLO un objeto JSON con estas claves: "
+            f"{', '.join(campos)}. Fechas en AAAA-MM-DD, números sin unidades con punto decimal, "
+            "tarifa como 3.0TD o 6.1TD. Si un dato no aparece, pon null. No añadas nada más.\n\n"
+            + texto[:6000]
+        )
+        try:
+            client = InferenceClient(api_key=self.token, provider="auto")
+            result = client.chat_completion(messages=[{"role": "user", "content": prompt}], model=self.model, max_tokens=300, temperature=0)
+        except Exception as exc:
+            raise AIClientError(f"Hugging Face no ha respondido: {exc}") from exc
+        bruto = result.choices[0].message.content or ""
+        import json
+        import re as _re
+
+        m = _re.search(r"\{.*\}", bruto, _re.S)
+        try:
+            datos = json.loads(m.group(0)) if m else {}
+        except json.JSONDecodeError:
+            return {}
+        return {k: v for k, v in datos.items() if k in campos and v not in (None, "")}
+
+    def redactar(self, sistema: str, usuario: str) -> str:
+        """Texto libre corto (lo usa el asesor de voz para sonar natural). En mock no redacta: devuelve "".
+
+        Quien lo llama decide si se fía del resultado; el asesor comprueba que no traiga cifras nuevas.
+        """
+        if self.mode == "mock":
+            return ""
+        if not self.token:
+            raise AIClientError("Falta HF_TOKEN en el entorno (o usa AI_MODE=mock)")
+        from huggingface_hub import InferenceClient
+
+        try:
+            client = InferenceClient(api_key=self.token, provider="auto")
+            result = client.chat_completion(
+                messages=[{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
+                model=self.model, max_tokens=180, temperature=0.3,
+            )
+        except Exception as exc:
+            raise AIClientError(f"Hugging Face no ha respondido: {exc}") from exc
+        return (result.choices[0].message.content or "").strip()
+
     def explain(self, req: ExplainRequest) -> ExplainResponse:
         if self.mode == "mock":
             return ExplainResponse(provider="mock", model="mock", text=self._mock_text(req))

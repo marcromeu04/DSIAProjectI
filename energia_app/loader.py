@@ -51,3 +51,18 @@ def load_prices(path: Path | str) -> pd.DataFrame:
     if missing:
         raise DataLoadError(f"Faltan columnas obligatorias: {missing}")
     return frame
+
+
+def read_invoice_table(datos: bytes, extension: str) -> pd.DataFrame:
+    """Lee una tabla de facturas subida (CSV o Excel) desde memoria.
+
+    La lectura de ficheros vive solo aquí; el contrato de columnas lo comprueba quien la usa
+    (energia_app.extraction.tabular), porque una subida puede traer columnas de más o de menos.
+    """
+    import io
+
+    if extension == "csv":
+        return pd.read_csv(io.BytesIO(datos))
+    if extension == "xlsx":
+        return pd.read_excel(io.BytesIO(datos))
+    raise DataLoadError(f"Extensión de tabla no admitida: {extension}")

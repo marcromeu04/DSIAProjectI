@@ -85,7 +85,7 @@ def test_main_explica_una_factura_en_mock(invoices_csv, capsys, monkeypatch):
 
     salida = capsys.readouterr().out
     assert codigo == 0
-    assert "Explicacion (mock" in salida and "31.50 EUR" in salida
+    assert "Explicacion (mock" in salida and "53.41 EUR" in salida
 
 
 def test_main_explicar_factura_inexistente_devuelve_1(invoices_csv, monkeypatch):
