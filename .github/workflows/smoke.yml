@@ -1,0 +1,15 @@
+name: smoke-render
+
+# Se lanza a mano (Actions -> smoke-render -> Run workflow) después de un deploy.
+# Necesita las variables del repo PROD_API_URL y, opcional, PROD_WEB_URL.
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    if: vars.PROD_API_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke test contra Render
+        run: bash scripts/smoke_test.sh "${{ vars.PROD_API_URL }}" "${{ vars.PROD_WEB_URL }}"
