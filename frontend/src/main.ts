@@ -1,7 +1,6 @@
 /* Punto de entrada: solo arranca la página, en este orden. Cada paso vive en su módulo de src/app/
    y el estado que comparten está en src/app/estado.ts. */
 import "./styles/main.css";
-import { iniciarSonido } from "./app/avisos";
 import { iniciarLeads } from "./app/contacto";
 import { iniciarFactura } from "./app/factura";
 import { prepararFondo } from "./app/fondo";
@@ -17,7 +16,7 @@ import { avisarDemo, medir } from "./app/servicio";
 import { iniciarSubida } from "./app/subida";
 
 /* ---------------- Preparación: lo que antes corría al cargar el módulo ---------------- */
-prepararFondo();     // primero: decide si la página arranca quieta, y el resto lo lee
+prepararFondo();     // primero: monta el fondo en movimiento
 avisarDemo();
 iniciarManana();
 iniciarResultado();
@@ -34,4 +33,3 @@ iniciarRecorrido();
 cargarResumen();
 cargarPrevision();
 cargarSalud();
-iniciarSonido();

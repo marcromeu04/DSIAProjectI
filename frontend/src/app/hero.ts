@@ -3,7 +3,6 @@
 import { reducido } from "./avisos";
 import { $ } from "./dom";
 import { cargarEjemplo } from "./factura";
-import { iniciarBotonMovimiento } from "./fondo";
 import { medir } from "./servicio";
 import { subir } from "./subida";
 
@@ -15,7 +14,6 @@ export function iniciarHero() {
     input.addEventListener("click", () => medir("hero_subir", true));
     input.addEventListener("change", () => { medir("hero_subir", true); irA("#factura"); subir([...(input.files ?? [])]); input.value = ""; });
   }
-  iniciarBotonMovimiento();
   // Cada paso aparece cuando llega a la pantalla (con el movimiento en pausa, ya está ahí)
   const io = new IntersectionObserver((es) => {
     for (const e of es) if (e.isIntersecting) { e.target.classList.add("visto"); io.unobserve(e.target); }

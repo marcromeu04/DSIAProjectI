@@ -1,8 +1,7 @@
 # Guion · presentación oral del 30 de diciembre (7 minutos con demo)
 
 El enunciado pide 5–7 minutos más preguntas, con demo de la web. Las cifras son las del PDF: si alguna cambia,
-se cambia aquí también. Ten abierta https://circuito.m2solvex.com en otra pestaña antes de empezar (y el
-fondo en marcha: botón ▶ arriba a la derecha si el sistema pide reducir movimiento).
+se cambia aquí también. Ten abierta https://circuito.m2solvex.com en otra pestaña antes de empezar.
 
 | # | Diapositiva | Tiempo | Acumulado |
 |---|---|---|---|

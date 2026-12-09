@@ -275,7 +275,7 @@ comprueba que no toca `energia_app` ni los datos.
 
 - **Hero:** la media de ahorro de `/resumen` en grande, por sector y con una calculadora sobre tu factura
   anual; fondo en movimiento (shader propio `public/fx/rayos` sobre el motor MIT de taste-skill), con botón de
-  pausa y quieto con «reducir movimiento».
+  pausa.
 - **Recorrido 01 → 05:** subir la factura (o varias) → el resultado con «Cómo lo calculamos» (la cuenta con
   tus números, igual que la API) → las horas baratas de mañana con calendario → la firma de los documentos
   (PDF en el navegador: tus datos no salen de él) → invitar a otra pyme con una tarjeta y un enlace anónimo.

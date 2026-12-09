@@ -75,3 +75,13 @@ def test_si_la_ia_falla_responde_igual():
 def test_numeros_seguros_entiende_el_formato_espanol():
     assert numeros_seguros("son 1.042,50 euros", "recuperas 1.042,50 euros")
     assert not numeros_seguros("son 1.043 euros", "recuperas 1.042,50 euros")
+
+
+def test_pregunta_libre_con_ia_responde_libre_pero_sin_inventar_cifras():
+    from energia_app.asesor import encaja
+
+    assert not encaja("¿Qué es la tarifa 6.1TD?")
+    libre = responder("¿Qué es la tarifa 6.1TD?", CTX, IAFalsa("Es la tarifa de alta tensión que tiene tu nave."))
+    assert libre.fuente == "ia"
+    inventa = responder("¿Qué es la tarifa 6.1TD?", CTX, IAFalsa("Te ahorras 9999 euros."))
+    assert inventa.fuente == "plantilla"
