@@ -1,0 +1,52 @@
+:root {
+  /* Superficies */
+  --fondo: #F6F5F0;
+  --tarjeta: #FFFDF8;
+  --hundido: #F1EFE8;
+  --linea: #E6E3DA;
+  --linea-campo: #B9B4A6; /* 3,1:1 sobre blanco */
+
+  /* Texto */
+  --tinta: #12171A;
+  --texto-2: #4A4F52;
+  --texto-3: #6B6F70;
+
+  /* Acentos: ámbar = luz barata y acción; verde = dinero */
+  --ambar: #FFB800;
+  --ambar-hover: #F0AA00;
+  --ambar-suave: #FFF3CC;
+  --verde: #0A7A55;
+  --verde-suave: #E3F4EC;
+  --rojo: #B42318;
+  --barra: #DAD6CB;
+
+  --rojo-suave: #FBE4E2;
+  --ambar-texto: #7A5600;
+  --sobre-ambar: var(--tinta);
+  --oscuro: var(--tinta);
+  --sobre-oscuro: #FFFDF8;
+  --sombra-toast: 0 12px 32px -8px rgb(18 23 26 / 0.35);
+  --borde-tarjeta: 0;
+  --borde-boton: 0;
+  --sombra-boton: none;
+
+  /* Tipos */
+  --f-texto: "Inter Variable", system-ui, sans-serif;
+  --f-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --peso-display: 700;
+  --tracking-display: -0.03em;
+
+  /* Espacios (8 pt) */
+  --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px; --e-8: 64px;
+
+  /* Forma */
+  --r-s: 10px;
+  --r-m: 16px;
+  --r-l: 28px;
+  --sombra: 0 1px 2px rgb(18 23 26 / 0.04), 0 8px 24px -12px rgb(18 23 26 / 0.12);
+
+  /* Movimiento */
+  --salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --rapido: 160ms;
+  --medio: 320ms;
+}

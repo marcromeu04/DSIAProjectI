@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuito · Términos de uso</title>
+  <meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { --fondo: #04060D; --tinta: #E3ECFF; --texto: #B3BEDC; --tenue: #8D99BA; --linea: #1C2850; --ambar: #FFB800; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); font: 16px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 16px 96px; }
+    a { color: var(--ambar); }
+    h1 { color: var(--tinta); font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -0.03em; margin: 24px 0 8px; }
+    h2 { color: var(--tinta); font-size: 20px; margin: 40px 0 8px; }
+    .aviso { border: 1px solid var(--ambar); border-radius: 12px; padding: 12px 16px; color: var(--tinta); background: rgb(255 184 0 / 0.08); }
+    .tenue { color: var(--tenue); font-size: 14px; }
+    li { margin: 6px 0; }
+    code { background: #111A36; padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="/">← Volver a Circuito</a>
+  <h1>Términos de uso</h1>
+  <p class="tenue">Versión 0.1 · 6 de diciembre de 2026</p>
+  <p class="aviso"><b>Borrador.</b> Este texto es una propuesta técnica, no asesoramiento jurídico. Antes de publicarlo debe revisarlo un abogado y completarse con los datos del titular (marcados entre corchetes).</p>
+
+  <h2>1. Quién presta el servicio</h2>
+  <p>Circuito es un servicio de [razón social], con NIF [NIF] y domicilio en [domicilio], inscrita en [registro]. Contacto: [email]. (Datos exigidos por el art. 10 de la Ley 34/2002, de Servicios de la Sociedad de la Información.)</p>
+
+  <h2>2. Qué hace Circuito y qué no</h2>
+  <ul>
+    <li>Calcula, con reglas fijas y públicas, cuánto podrías recuperar en tu factura de la luz por la potencia que sobra y por la energía reactiva, y prevé el precio de la luz de mañana hora a hora.</li>
+    <li>Los cálculos usan los peajes y cargos regulados de 2026 publicados en el BOE, sin impuestos ni el margen de tu comercializadora: el resultado es una estimación prudente y no constituye asesoramiento energético, fiscal ni jurídico.</li>
+    <li>Los documentos que preparas en el paso «Fírmalo» los envías tú. Circuito no actúa en tu nombre ante ninguna empresa.</li>
+  </ul>
+
+  <h2 id="datos">3. Tus datos</h2>
+  <ul>
+    <li><b>Facturas que subes:</b> se leen para auditarlas y el archivo no se guarda. Durante 24 horas se conservan en memoria los números leídos (no el archivo), con el CUPS enmascarado, para no repetir el trabajo si vuelves a subir la misma factura.</li>
+    <li><b>Datos para firmar</b> (titular, NIF, CUPS, dirección y firma): no salen de tu navegador. El PDF se genera en tu dispositivo.</li>
+    <li><b>Medición de uso:</b> contamos pasos anónimos del recorrido (por ejemplo, «factura leída»). No guardamos ni IP, ni identificadores, ni contenido.</li>
+    <li><b>En tu navegador</b> se guarda la última factura que auditaste y tus preferencias, para recibirte con ellas. Puedes borrarlas desde tu navegador.</li>
+    <li><b>Si nos pides que te contactemos</b> («Gestionádmelo vosotros» o «Cobrar mi recompensa»): guardamos tu nombre, tu email o teléfono y, si es una gestión, el ahorro estimado de tu factura. Responsable: [titular]. Finalidad: contactarte para gestionar el ahorro o pagarte la recompensa. Base legal: tu consentimiento, que puedes retirar cuando quieras. Conservación: hasta 12 meses después del último contacto. No se ceden a nadie, salvo a la comercializadora o al instalador que elijas, y solo con tu permiso para esa gestión concreta.</li>
+    <li>Para ejercer tus derechos (RGPD y LOPDGDD): [email]. Puedes reclamar ante la Agencia Española de Protección de Datos.</li>
+  </ul>
+
+  <h2>4. Propiedad intelectual e industrial</h2>
+  <p>El software, el diseño, los textos, los modelos de previsión, sus parámetros, los conjuntos de datos y su estructura son de [razón social] o de sus licenciantes y están protegidos, entre otras normas, por el Real Decreto Legislativo 1/1996 (Ley de Propiedad Intelectual), incluido el derecho <i>sui generis</i> sobre bases de datos (arts. 133 y siguientes), y por la Ley 1/2019, de Secretos Empresariales. Se te concede una licencia personal, no exclusiva e intransferible para usar el servicio a través de su interfaz.</p>
+  <p>Las reglas de cálculo que se muestran en la web son públicas a propósito, para que puedas comprobar el resultado. Esa transparencia no autoriza a copiar el servicio.</p>
+
+  <h2>5. Usos no permitidos</h2>
+  <p>Salvo autorización escrita, no está permitido:</p>
+  <ul>
+    <li>Descompilar, desensamblar o aplicar ingeniería inversa al software o al servicio, salvo en los casos que la ley permite y que no pueden excluirse por contrato (art. 100 de la Ley de Propiedad Intelectual).</li>
+    <li>Consultar el servicio de forma automatizada o masiva (bots, scrapers, scripts) para extraer o reutilizar de forma sustancial sus datos o resultados.</li>
+    <li>Usar las respuestas del servicio para reconstruir, imitar o «destilar» sus modelos, o para entrenar, ajustar o evaluar otros sistemas de inteligencia artificial.</li>
+    <li>Eludir los límites de uso, las medidas técnicas de protección o los controles de acceso.</li>
+    <li>Usar la marca, el nombre o la apariencia de Circuito de forma que induzca a confusión.</li>
+  </ul>
+
+  <h2>6. Reserva de minería de textos y datos</h2>
+  <p>[Razón social] se reserva expresamente el uso de los contenidos de este sitio para minería de textos y datos, conforme al art. 4.3 de la Directiva (UE) 2019/790 y a su transposición en España. La reserva figura también en formato legible por máquina: <code>robots.txt</code>, la etiqueta <code>tdm-reservation</code> y <code>/.well-known/tdmrep.json</code>.</p>
+
+  <h2>7. Medidas de protección</h2>
+  <p>Para proteger el servicio aplicamos límites de uso por dirección IP, registramos de forma agregada los intentos que los superan y podemos bloquear el acceso a quien incumpla estos términos. Son las «medidas razonables» de protección del art. 1 de la Ley 1/2019.</p>
+
+  <h2>8. Software de terceros</h2>
+  <p>Circuito usa software libre de terceros con sus licencias, entre otros: efectos visuales de <i>taste-skill</i> (MIT, ver <code>/fx/LICENSE-taste-skill.txt</code>) y <i>jsPDF</i> (MIT). Estas licencias se respetan y no se ven afectadas por estos términos.</p>
+
+  <h2>9. Programa de invitaciones</h2>
+  <p>Las condiciones de la recompensa por invitar están en las <a href="/recompensa.html">bases del programa</a>.</p>
+
+  <h2>10. Responsabilidad</h2>
+  <p>Ponemos cuidado en que los cálculos sean correctos y comprobables, pero no garantizamos que el ahorro estimado se produzca en tu caso. Antes de cambiar tu contrato, confírmalo con tu comercializadora.</p>
+
+  <h2>11. Ley aplicable</h2>
+  <p>Estos términos se rigen por la ley española. Para los conflictos con consumidores serán competentes los juzgados de su domicilio; en los demás casos, los de [ciudad].</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* Plantillas de estilo para elegir (?estilo=…). Misma web, mismos datos; solo cambia la piel.
+   «calido» es el de tokens.css y no necesita nada aquí. */
+
+/* 2 · Nocturno: oscuro premium, verde lima eléctrico (tipo app de banca moderna) */
+html[data-estilo="nocturno"] {
+  color-scheme: dark;
+  --fondo: #0B0D0E; --tarjeta: #15181A; --hundido: #1E2225; --linea: #2A2F33; --linea-campo: #5A6166;
+  --tinta: #F2F4F3; --texto-2: #B8BEBC; --texto-3: #8D9592;
+  --ambar: #C6F432; --ambar-hover: #B5E61E; --ambar-suave: #2A3410; --ambar-texto: #D8FF6A; --sobre-ambar: #0B0D0E;
+  --verde: #C6F432; --verde-suave: #232B0F; --rojo: #FF8A80; --rojo-suave: #3A1A18; --barra: #2E3438;
+  --oscuro: #F2F4F3; --sobre-oscuro: #0B0D0E;
+  --sombra: 0 0 0 1px #22272A; --tracking-display: -0.035em;
+}
+
+/* 3 · Brutal: neobrutalismo, bordes gruesos, sombras duras, amarillo y rosa */
+html[data-estilo="brutal"] {
+  --fondo: #FFF6E0; --tarjeta: #FFFFFF; --hundido: #FFF1C2; --linea: #111111; --linea-campo: #111111;
+  --tinta: #111111; --texto-2: #222222; --texto-3: #444444;
+  --ambar: #FFD60A; --ambar-hover: #FFCB00; --ambar-suave: #FFF1A8; --sobre-ambar: #111111;
+  --verde: #00A35C; --verde-suave: #C8F7DC; --barra: #F4A4D8; --oscuro: #111111;
+  --r-s: 6px; --r-m: 10px; --r-l: 14px;
+  --sombra: 6px 6px 0 #111111; --borde-tarjeta: 3px solid #111111;
+  --borde-boton: 2px solid #111111; --sombra-boton: 3px 3px 0 #111111;
+  --tracking-display: -0.04em;
+}
+html[data-estilo="brutal"] .btn-oscuro, html[data-estilo="brutal"] .btn-claro { border: 2px solid #111; box-shadow: 3px 3px 0 #111; }
+html[data-estilo="brutal"] .chip { border-width: 2px; font-weight: 700; }
+html[data-estilo="brutal"] .accion-fila { border: 2px solid #111; }
+html[data-estilo="brutal"] .subida { border-width: 3px; }
+html[data-estilo="brutal"] .ahorro-cifra { color: #111; background: #C8F7DC; padding: 0 0.12em; border: 3px solid #111; border-radius: 10px; }
+
+/* 4 · Suave: amable y redondo, pasteles (tipo app de hábitos) */
+html[data-estilo="suave"] {
+  --fondo: #EEF0FF; --tarjeta: #FFFFFF; --hundido: #F3F4FF; --linea: #E2E5FA; --linea-campo: #A9AED6;
+  --tinta: #22234A; --texto-2: #4D5080; --texto-3: #6E7199;
+  --ambar: #FF8A5B; --ambar-hover: #FF7A45; --ambar-suave: #FFE7DC; --ambar-texto: #9A3A14; --sobre-ambar: #FFFFFF;
+  --verde: #12A150; --verde-suave: #DDF7E7; --barra: #D3D7F5; --oscuro: #5B5FEF; --sobre-oscuro: #FFFFFF;
+  --f-display: "Nunito", "Inter Variable", system-ui, sans-serif; --f-texto: "Nunito", "Inter Variable", system-ui, sans-serif;
+  --peso-display: 800; --tracking-display: -0.02em;
+  --r-s: 14px; --r-m: 22px; --r-l: 36px;
+  --sombra: 0 12px 40px -16px rgb(91 95 239 / 0.35); --sombra-boton: 0 6px 0 #D9643A;
+}
+html[data-estilo="suave"] .btn-oscuro { box-shadow: 0 6px 0 #3E42C4; }
+html[data-estilo="suave"] .btn { font-weight: 800; }
+
+/* 5 · Editorial: periódico salmón, serif grande, rojo de titular */
+html[data-estilo="editorial"] {
+  --fondo: #F7EFE3; --tarjeta: #FFFBF4; --hundido: #F1E6D4; --linea: #D9CBB4; --linea-campo: #8F8170;
+  --tinta: #1A1410; --texto-2: #463B31; --texto-3: #6A5D50;
+  --ambar: #C8102E; --ambar-hover: #A50D26; --ambar-suave: #F6D7D2; --ambar-texto: #8A0B20; --sobre-ambar: #FFFFFF;
+  --verde: #1A1410; --verde-suave: #EAE0CF; --barra: #D9CBB4; --oscuro: #1A1410;
+  --f-display: "Fraunces", Georgia, serif; --peso-display: 600; --tracking-display: -0.02em;
+  --r-s: 2px; --r-m: 2px; --r-l: 2px; --sombra: none; --borde-tarjeta: 1px solid #1A1410;
+}
+html[data-estilo="editorial"] .pregunta, html[data-estilo="editorial"] .titular { font-style: italic; }
+html[data-estilo="editorial"] .btn, html[data-estilo="editorial"] .chip { border-radius: 2px; }
+html[data-estilo="editorial"] .ahorro-cifra { font-style: normal; }
+html[data-estilo="editorial"] .anual { background: none; border-bottom: 2px solid var(--ambar); border-radius: 0; padding: 0; }
+
+/* 6 · Manzana: gris claro, azul de sistema, tarjetas grandes (estilo Apple) */
+html[data-estilo="manzana"] {
+  --fondo: #F5F5F7; --tarjeta: #FFFFFF; --hundido: #F5F5F7; --linea: #E5E5EA; --linea-campo: #A1A1A6;
+  --tinta: #1D1D1F; --texto-2: #424245; --texto-3: #6E6E73;
+  --ambar: #0071E3; --ambar-hover: #0062C4; --ambar-suave: #E5F0FC; --ambar-texto: #0058B0; --sobre-ambar: #FFFFFF;
+  --verde: #248A3D; --verde-suave: #E3F5E7; --barra: #D2D2D7; --oscuro: #1D1D1F;
+  --f-display: -apple-system, "SF Pro Display", "Inter Variable", system-ui, sans-serif; --f-texto: -apple-system, "SF Pro Text", "Inter Variable", system-ui, sans-serif;
+  --peso-display: 600; --tracking-display: -0.025em;
+  --r-l: 24px; --sombra: 0 2px 12px rgb(0 0 0 / 0.06);
+}
+
+/* 7 · Suizo: blanco puro, retícula, negro y naranja de señal */
+html[data-estilo="suizo"] {
+  --fondo: #FFFFFF; --tarjeta: #FFFFFF; --hundido: #F2F2F2; --linea: #111111; --linea-campo: #111111;
+  --tinta: #0A0A0A; --texto-2: #2B2B2B; --texto-3: #555555;
+  --ambar: #FF4F00; --ambar-hover: #E64700; --ambar-suave: #FFE3D6; --ambar-texto: #A33300; --sobre-ambar: #FFFFFF;
+  --verde: #0A0A0A; --verde-suave: #F2F2F2; --barra: #D9D9D9; --oscuro: #0A0A0A;
+  --f-display: "Inter Variable", system-ui, sans-serif; --peso-display: 800; --tracking-display: -0.055em;
+  --r-s: 0; --r-m: 0; --r-l: 0; --sombra: none; --borde-tarjeta: 2px solid #0A0A0A;
+}
+html[data-estilo="suizo"] .btn, html[data-estilo="suizo"] .chip { border-radius: 0; }
+html[data-estilo="suizo"] .ahorro-cifra { color: var(--ambar); }
+
+/* Eléctrico: la marca. Azul noche, azul eléctrico para la luz y ámbar para la acción y el dinero */
+html[data-estilo="electrico"] {
+  color-scheme: dark;
+  --fondo: #04060D; --tarjeta: #0A0F22; --hundido: #111A36; --linea: #1C2850; --linea-campo: #4A5B8C;
+  --tinta: #E3ECFF; --texto-2: #B3BEDC; --texto-3: #8D99BA;
+  --azul: #4D8DFF;
+  --ambar: #FFB800; --ambar-hover: #FFC633; --ambar-suave: #2B2208; --ambar-texto: #FFCB47; --sobre-ambar: #04060D;
+  --verde: #FFC533; --verde-suave: #2B2208;
+  --rojo: #FF8A80; --rojo-suave: #3A1418;
+  --barra: #1F3170;
+  --oscuro: #2F74FF; --sobre-oscuro: #FFFFFF;
+  --hero-ink: #E3ECFF; --hero-muted: #8D99BA;
+  --sombra: 0 30px 80px -40px rgb(47 116 255 / 0.45);
+  --sombra-toast: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  --tracking-display: -0.04em;
+}
+html[data-estilo="electrico"] .btn-primario { box-shadow: 0 0 0 1px rgb(255 184 0 / 0.4), 0 10px 40px -10px rgb(255 184 0 / 0.65); }
+html[data-estilo="electrico"] .btn-oscuro { box-shadow: 0 10px 40px -12px rgb(47 116 255 / 0.8); }
+html[data-estilo="electrico"] .accion-fila:has(.hecho:checked) { border-color: var(--ambar); }
+html[data-estilo="electrico"] .hecho:checked { background: var(--ambar); border-color: var(--ambar); }
+html[data-estilo="electrico"] .hecho::after { border-color: var(--sobre-ambar); }
+html[data-estilo="electrico"] .progreso-barra i { background: linear-gradient(90deg, var(--azul), var(--ambar)); }
+html[data-estilo="electrico"] .kw-barra.optima i { background: var(--ambar); }
+html[data-estilo="electrico"] .ahorro-cifra { color: var(--ambar); text-shadow: 0 0 40px rgb(255 184 0 / 0.35); }
+html[data-estilo="electrico"] .hora { box-shadow: 0 0 30px rgb(255 184 0 / 0.5); }

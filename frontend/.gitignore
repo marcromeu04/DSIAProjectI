@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.local
+src/api/demo-datos.json
+dist-demo/
+# Playwright (test de extremo a extremo)
+capturas/
+e2e-resultados/
+e2e-informe/
+test-results/
+playwright-report/
+dist-prod
+dist-activado
+e2e-resultados-activado

@@ -1,0 +1,75 @@
+name: proyecto-i-e2e
+
+# Paso UI7 del handoff: el test de Playwright que ejecuta la web de verdad.
+# Va en su propio fichero para no alargar `ci.yml` (lint y pytest siguen igual).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install API dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r api/requirements.txt
+
+      # El .joblib del repositorio se entrenó con otra versión de scikit-learn. Se vuelve a entrenar,
+      # igual que hace el buildCommand de render.yaml, para que la API arranque con /health "ok".
+      - name: Train the price model
+        run: python -m energia_app.train
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+        working-directory: frontend
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+        working-directory: frontend
+
+      # playwright.config.ts levanta la API (AI_MODE=mock) y `vite preview` con el build, y los apaga al salir
+      - name: End-to-end test
+        run: npm run e2e
+        working-directory: frontend
+
+      # Lo que en producción está apagado (leads, «una firma», Datadis simulado), encendido en puertos propios
+      - name: End-to-end test (todo activado)
+        run: npx playwright test -c playwright.activado.config.ts
+        working-directory: frontend
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-e2e
+          path: frontend/capturas/
+          if-no-files-found: warn
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-e2e
+          path: |
+            frontend/e2e-informe/
+            frontend/e2e-resultados/
+          if-no-files-found: ignore
