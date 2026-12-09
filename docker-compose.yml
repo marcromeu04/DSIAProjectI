@@ -1,0 +1,62 @@
+# Todo el sistema en local: docker compose up --build
+#   web        http://localhost:8501  (dashboard)
+#   api        http://localhost:5500  (docs en /docs, métricas en /metrics)
+#   prometheus http://localhost:9090
+#   grafana    http://localhost:3000  (admin / admin)
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: energia-api:local
+    container_name: api
+    ports:
+      - "5500:5500"
+    environment:
+      - AI_MODE=${AI_MODE:-mock}
+      - HF_TOKEN=${HF_TOKEN:-}
+      - HF_MODEL=${HF_MODEL:-mistralai/Mistral-7B-Instruct-v0.3}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5500/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    image: energia-web:local
+    container_name: web
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://api:5500   # dentro de Compose, el nombre del servicio es el host
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus

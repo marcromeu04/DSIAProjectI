@@ -11,7 +11,7 @@ import requests
 import streamlit as st
 
 API_URL = os.getenv("API_URL", "http://localhost:5500").rstrip("/")
-TIMEOUT = 30
+TIMEOUT = int(os.getenv("API_TIMEOUT", "30"))
 
 st.set_page_config(page_title="Ahorro energético", layout="wide")
 

@@ -1,0 +1,8 @@
+# Carga los dashboards JSON de /var/lib/grafana/dashboards al arrancar
+apiVersion: 1
+providers:
+  - name: energia
+    folder: Energia
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+**/__pycache__
+.pytest_cache
+.coverage
+htmlcov
+.env
+data/processed
+data/ventas*.csv
+sesiones
+tests
+models

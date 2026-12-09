@@ -1,0 +1,13 @@
+# Dependencias de la imagen de la API (sin herramientas de test)
+pandas>=2.2
+scikit-learn>=1.5
+pyyaml>=6.0
+holidays>=0.50
+python-dotenv>=1.0
+huggingface_hub>=0.30
+fastapi>=0.110
+uvicorn>=0.29
+prometheus_client>=0.20
+pypdf>=4.2
+python-multipart>=0.0.9
+openpyxl>=3.1

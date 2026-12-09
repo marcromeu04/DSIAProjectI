@@ -1,0 +1,8 @@
+# Prometheus lee /metrics de la API cada 15 segundos
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: energia-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:5500"]
